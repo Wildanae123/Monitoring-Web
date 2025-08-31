@@ -1,0 +1,77 @@
+{
+  "name": "ghibli-food-monitoring",
+  "version": "1.0.0",
+  "description": "Comprehensive monitoring and observability solution for the Ghibli Food Recipe Platform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm run setup:prometheus && npm run setup:grafana && npm run setup:alerts",
+    "setup:prometheus": "node scripts/setup-prometheus.js",
+    "setup:grafana": "node scripts/setup-grafana.js",
+    "setup:alerts": "node scripts/setup-alerts.js",
+    "health:check": "node scripts/health-check.js",
+    "backup:config": "node scripts/backup-config.js",
+    "restore:config": "node scripts/restore-config.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src/ scripts/",
+    "lint:fix": "eslint src/ scripts/ --fix",
+    "format": "prettier --write src/ scripts/",
+    "validate:config": "node scripts/validate-config.js",
+    "metrics:export": "node scripts/export-metrics.js",
+    "dashboard:update": "node scripts/update-dashboards.js",
+    "alert:test": "node scripts/test-alerts.js"
+  },
+  "keywords": [
+    "monitoring",
+    "prometheus",
+    "grafana",
+    "observability",
+    "metrics",
+    "logging",
+    "alerting",
+    "ghibli-food"
+  ],
+  "author": "Ghibli Food Platform Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "prometheus-api-metrics": "^3.2.2",
+    "prom-client": "^15.0.0",
+    "axios": "^1.5.0",
+    "node-cron": "^3.0.2",
+    "winston": "^3.10.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "express-rate-limit": "^6.10.0",
+    "compression": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.49.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-node": "^11.1.0",
+    "prettier": "^3.0.3",
+    "@types/jest": "^29.5.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ghibli-food-monitoring.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/ghibli-food-monitoring/issues"
+  },
+  "homepage": "https://github.com/your-org/ghibli-food-monitoring#readme"
+}
